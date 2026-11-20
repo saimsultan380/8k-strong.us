@@ -75,7 +75,7 @@ export default function BlogsPage() {
                   }}
                 >
                   <div
-                    className="relative aspect-[16/10] w-full border-b"
+                    className="relative aspect-[16/9] w-full border-b"
                     style={{
                       borderColor: "var(--feature-card-border)",
                       backgroundColor: "rgba(0,0,0,0.4)",
@@ -87,7 +87,7 @@ export default function BlogsPage() {
                         alt={post.imageAlt}
                         fill
                         unoptimized
-                        className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                        className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
                     ) : (

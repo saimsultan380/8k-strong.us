@@ -23,7 +23,7 @@ export function BlogFeaturedImage({
         alt={alt || "Strong 8K IPTV"}
         fill
         unoptimized
-        className="object-cover"
+        className="object-contain"
         sizes="(max-width: 896px) 100vw, 896px"
         priority
       />

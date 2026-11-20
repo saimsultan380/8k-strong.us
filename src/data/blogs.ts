@@ -90,6 +90,30 @@ export const BLOG_POSTS: BlogPost[] = [
     image: "/strong8k-multiple-connections-thumbnail.webp",
     imageAlt: "Strong 8K IPTV multiple connections and devices guide thumbnail",
   },
+  {
+    slug: "strong-8k-iptv-12-month-plan",
+    path: "/strong-8k-iptv-12-month-plan/",
+    title: "Is the Strong 8K IPTV 12-Month Subscription or Plan Worth It? Benefits, Value and Buying Tips",
+    navLabel: "12-Month Plan",
+    line: "Thinking about a Strong 8K IPTV 1-year plan? Explore benefits, payment options & tips to choose a Strong 8K 12-month subscription starting at 4.50$ per month",
+    description:
+      "Thinking about a Strong 8K IPTV 1-year plan? Explore benefits, payment options & tips to choose a Strong 8K 12-month subscription starting at 4.50$ per month",
+    metaTitle: "Strong 8K IPTV 12-Month Subscription Plan from $4.50/Month",
+    image: "/strong8k-12-month-plan-thumbnail.webp",
+    imageAlt: "Strong 8K IPTV 12-month subscription plan guide thumbnail",
+  },
+  {
+    slug: "strong-8k-iptv-official-website",
+    path: "/strong-8k-iptv-official-website/",
+    title: "Strong 8K IPTV Official Website: Where to Buy a Strong 8K Subscription?",
+    navLabel: "Official Website",
+    line: "Visit the Strong 8K IPTV official website to explore plans, request a free trial, compare payment options, and buy Strong 8K IPTV in the USA with confidence.",
+    description:
+      "Visit the Strong 8K IPTV official website to explore plans, request a free trial, compare payment options, and buy Strong 8K IPTV in the USA with confidence.",
+    metaTitle: "Strong 8K IPTV Official Website: Buy Strong 8K Subscription?",
+    image: "/strong8k-official-website-thumbnail.webp",
+    imageAlt: "Strong 8K IPTV official website and subscription guide thumbnail",
+  },
 ] as const;
 
 export function blogPath(slug: string): string {
