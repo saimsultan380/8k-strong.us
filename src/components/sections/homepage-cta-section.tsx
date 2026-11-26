@@ -36,17 +36,22 @@ export function HomepageCtaSection() {
               className="mx-auto mt-5 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-[44px]"
               style={{ color: "var(--hero-heading)" }}
             >
-              Choose Your IPTV Subscription or Request a Free Trial
+              Your Next Entertainment Experience Starts with Strong8K IPTV!
             </h2>
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <p
-              className="mx-auto mt-7 max-w-[680px] text-[15px] leading-[1.8] sm:text-base"
-              style={{ color: "var(--hero-muted)" }}
-            >
-              Check your device, ask about your preferred content, and choose the simultaneous connections your household needs.
-            </p>
+            <div className="mx-auto mt-7 max-w-[700px] space-y-3 text-[15px] leading-[1.8] sm:text-base" style={{ color: "var(--hero-muted)" }}>
+              <p>
+                Make room for more entertainment with Strong 8K IPTV. Explore an extensive selection of live television, movies, TV shows, and international programming with flexible subscription options.
+              </p>
+              <p>
+                Not sure which package suits your needs? Request a free trial, check device compatibility, and explore the available features before making your decision.
+              </p>
+              <p className="font-semibold" style={{ color: "var(--hero-heading)" }}>
+                Find your preferred plan and get started today!
+              </p>
+            </div>
           </FadeIn>
 
           <ScrollReveal direction="up" delay={0.1} once>
@@ -56,43 +61,33 @@ export function HomepageCtaSection() {
                   href={enquiryWhatsApp("free-trial")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-center rounded-xl px-4 py-4 text-[13px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
+                  className="flex items-center justify-center rounded-xl px-6 py-4 text-[14px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
                   style={{
                     background: "var(--hero-cta-primary-bg)",
                     boxShadow: "var(--hero-cta-primary-shadow)",
                     color: "var(--hero-cta-primary-fg)",
                   }}
                 >
-                  Request a Free Trial
+                  Request Your Free Trial
                 </a>
               </motion.div>
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
                 <Link
                   href={routes.subscriptionPlans}
-                  className="flex items-center justify-center rounded-xl border px-4 py-4 text-[13px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
+                  className="flex items-center justify-center rounded-xl border px-6 py-4 text-[14px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
                   style={{
                     borderColor: "var(--hero-pill-border)",
                     backgroundColor: "transparent",
                     color: "var(--hero-heading)",
                   }}
                 >
-                  View Subscription Plans
-                </Link>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
-                <Link
-                  href={routes.contactUs}
-                  className="flex items-center justify-center rounded-xl border px-4 py-4 text-[13px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
-                  style={{
-                    borderColor: "var(--hero-pill-border)",
-                    backgroundColor: "transparent",
-                    color: "var(--hero-heading)",
-                  }}
-                >
-                  Contact Us
+                  Choose Your Subscription
                 </Link>
               </motion.div>
             </div>
+            <p className="mt-6 text-sm" style={{ color: "var(--hero-muted)" }}>
+              Need assistance? Our support team is here to help you get started.
+            </p>
           </ScrollReveal>
         </div>
       </Container>

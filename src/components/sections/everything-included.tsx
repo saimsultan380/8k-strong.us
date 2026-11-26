@@ -1,61 +1,71 @@
 "use client";
 
-import { Tv, Trophy, Film, Clapperboard, Newspaper, Baby, Globe, Music } from "lucide-react";
+import Link from "next/link";
 import { Container } from "@/components/layout/container";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
 import { FadeIn } from "@/components/animation/fade-in";
-import { RevealParts } from "@/components/animation/reveal-parts";
+import { routes } from "@/lib/routes";
+import { enquiryWhatsApp } from "@/lib/site";
 
-const CATEGORIES = [
+const ENTERTAINMENT_CATEGORIES = [
   {
-    id: "live-tv",
-    icon: Tv,
-    title: "Live television",
-    description: "Available entertainment channels, everyday programming, and regional services",
+    number: "1",
+    title: "Movies & Popular Streaming Platforms",
+    paragraphs: [
+      "Explore a diverse collection of movies, TV series, and on-demand entertainment inspired by popular platforms and networks, including Netflix, Amazon Prime Video, Disney+, HBO Max, Apple TV+, AMC, DAZN, CANAL+, Hulu, and Viaplay.",
+      "Check available titles, languages, and content categories to find your next movie night favourite.",
+    ],
+    actionText: "Explore Movies & Series ↗",
+    href: routes.subscriptionPlans,
   },
   {
-    id: "sports",
-    icon: Trophy,
-    title: "Live sports",
-    description: "Available sports channels and event feeds",
+    number: "2",
+    title: "International TV Channels & Broadcasters",
+    paragraphs: [
+      "Discover television programming from popular networks and broadcasters, including HBO, NBC, FOX, Sky, ESPN, beIN SPORTS, and other international and regional channels.",
+    ],
+    actionText: "Explore TV Channels ↗",
+    href: routes.subscriptionPlans,
   },
   {
-    id: "movies",
-    icon: Film,
-    title: "Movies",
-    description: "Available genres, release years, languages, and subtitles",
+    number: "3",
+    title: "Football & International Soccer",
+    paragraphs: [
+      "Keep up with exciting football action and major international competitions. Explore available coverage of the English Premier League, FIFA football events, and other popular football competitions.",
+    ],
+    actionText: "Explore Football Coverage ↗",
+    href: routes.subscriptionPlans,
   },
   {
-    id: "series",
-    icon: Clapperboard,
-    title: "Series and box sets",
-    description: "Available seasons, episodes, and language versions",
+    number: "4",
+    title: "Formula 1 & Motorsport Events",
+    paragraphs: [
+      "Follow the excitement of motorsports with available Formula 1 coverage and racing events. Check practice sessions, qualifying rounds, race schedules, and available broadcast sources to plan your viewing.",
+    ],
+    actionText: "Explore Motorsport Coverage ↗",
+    href: routes.subscriptionPlans,
   },
   {
-    id: "news",
-    icon: Newspaper,
-    title: "News and documentaries",
-    description: "Available news, current affairs, factual, and documentary programming",
+    number: "5",
+    title: "NBA, NFL, MLB & NHL Sports",
+    paragraphs: [
+      "Follow your favourite American sports with available coverage of NBA basketball, NFL football, MLB baseball, and NHL hockey.",
+      "From basketball matchups and football game days to baseball fixtures and hockey competitions, check the specific game, local start time, and regional feed before watching.",
+    ],
+    actionText: "Explore American Sports ↗",
+    href: routes.subscriptionPlans,
   },
   {
-    id: "family",
-    icon: Baby,
-    title: "Kids and family",
-    description: "Available animation and family entertainment",
+    number: "6",
+    title: "UFC, Boxing & Live Sporting Events",
+    paragraphs: [
+      "Stay connected with major combat sports and special sporting events. Explore available UFC competitions, boxing matches, and other live sports programming.",
+      "Check event dates, broadcast sources, and regional availability to find the right viewing option for upcoming fights and sporting occasions.",
+    ],
+    actionText: "Explore Live Events ↗",
+    href: routes.subscriptionPlans,
   },
-  {
-    id: "international",
-    icon: Globe,
-    title: "International content",
-    description: "Available UK and international channels and multilingual titles",
-  },
-  {
-    id: "music",
-    icon: Music,
-    title: "Music and radio",
-    description: "Available music channels and radio services",
-  },
-];
+] as const;
 
 export function EverythingIncludedSection() {
   return (
@@ -71,58 +81,85 @@ export function EverythingIncludedSection() {
               className="max-w-4xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-[44px]"
               style={{ color: "var(--hero-heading)" }}
             >
-              Explore Our Channel List and On-Demand Content Catalog
+              Explore Movies, TV Channels & Live Sports on 8K Strong IPTV
             </h2>
-            <p className="mt-6 max-w-2xl text-[15px] leading-[1.75]" style={{ color: "var(--hero-muted)" }}>
-              Explore the available catalog by the type of entertainment you enjoy.
+            <p className="mt-5 max-w-3xl text-[15px] leading-[1.75]" style={{ color: "var(--hero-muted)" }}>
+              Discover a wide range of entertainment with 8K Strong IPTV. Explore popular streaming content, international TV channels, premium sports coverage, movies, and live events. From your favourite TV shows to major sporting competitions, find entertainment across multiple categories and check the availability of the content you enjoy.
             </p>
           </FadeIn>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {CATEGORIES.map((item, i) => {
-            const Icon = item.icon;
-            return (
-              <ScrollReveal key={item.id} direction="up" delay={0.04 * i} once className="h-full">
-                <div
-                  className="flex h-full flex-col rounded-2xl border p-6 transition-colors duration-300 hover:border-[var(--hero-accent)]"
-                  style={{
-                    backgroundColor: "transparent",
-                    borderColor: "var(--feature-card-border)",
-                  }}
-                >
-                  <Icon className="h-6 w-6" style={{ color: "var(--hero-accent)" }} strokeWidth={1.75} />
-                  <p className="mt-5 text-lg font-bold leading-snug" style={{ color: "var(--hero-heading)" }}>
-                    {item.title}
-                  </p>
-                  <p className="mt-3 text-sm leading-[1.65]" style={{ color: "var(--feature-body)" }}>
-                    {item.description}
-                  </p>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {ENTERTAINMENT_CATEGORIES.map((cat, i) => (
+            <ScrollReveal key={cat.title} direction="up" delay={0.04 * i} once className="h-full">
+              <div
+                className="flex h-full flex-col rounded-2xl border p-6 transition-colors duration-300 hover:border-[var(--hero-accent)]"
+                style={{
+                  backgroundColor: "var(--feature-card-bg)",
+                  borderColor: "var(--feature-card-border)",
+                  boxShadow: "var(--feature-card-shadow)",
+                }}
+              >
+                <span className="text-sm font-bold" style={{ color: "var(--hero-accent)" }}>
+                  {cat.number}.
+                </span>
+                <p className="mt-2 text-lg font-bold leading-snug" style={{ color: "var(--hero-heading)" }}>
+                  {cat.title}
+                </p>
+                <div className="mt-3 flex-1 space-y-2 text-sm leading-[1.65]" style={{ color: "var(--feature-body)" }}>
+                  {cat.paragraphs.map((p, idx) => (
+                    <p key={idx}>{p}</p>
+                  ))}
                 </div>
-              </ScrollReveal>
-            );
-          })}
+                <div className="mt-4 pt-3">
+                  <Link
+                    href={cat.href}
+                    className="inline-flex items-center text-sm font-semibold transition-colors hover:underline"
+                    style={{ color: "var(--hero-accent)" }}
+                  >
+                    {cat.actionText}
+                  </Link>
+                </div>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
 
-        <div className="mt-10 max-w-3xl space-y-4 text-sm leading-[1.75] sm:text-[15px]" style={{ color: "var(--hero-muted)" }}>
-          <RevealParts>
-            <p>
-              For US sports, ask about the specific NFL, NBA, MLB, NHL, college sports, soccer, motorsports, boxing, or UFC event you want to watch.
-            </p>
-            <p>
-              For local television, provide the station or network name and your city or ZIP code. Confirm the particular local affiliate or regional broadcast before ordering.
-            </p>
-            <p>
-              Looking for UK IPTV in the USA or another international language group? Send support the channels and programs you want to check.
-            </p>
-            <p>
-              Movies and series are included within the 140,000+ VOD title catalog. Audio, subtitles, and available versions vary by title.
-            </p>
-            <p>
-              Save your regular channels as favorites where the player supports it. For series, check the available seasons and episodes before starting.
-            </p>
-          </RevealParts>
-        </div>
+        <FadeIn delay={0.2} className="mx-auto mt-14 max-w-3xl text-center">
+          <h3
+            className="text-2xl font-bold tracking-tight sm:text-3xl"
+            style={{ color: "var(--hero-heading)" }}
+          >
+            Find the Entertainment You Love with 8K Strong IPTV
+          </h3>
+          <p className="mt-4 text-sm leading-[1.75] sm:text-[15px]" style={{ color: "var(--hero-muted)" }}>
+            Whether you enjoy blockbuster movies, popular TV series, international channels, Premier League football, Formula 1, basketball, or UFC events, 8K Strong IPTV brings different entertainment categories together in one place.
+          </p>
+          <p className="mt-3 text-sm leading-[1.75] sm:text-[15px]" style={{ color: "var(--hero-muted)" }}>
+            Explore the available channel lineup, check your preferred content, and choose an IPTV subscription that suits your viewing needs.
+          </p>
+          <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Link
+              href={routes.subscriptionPlans}
+              className="bg-gradient-brand inline-flex items-center justify-center rounded-xl px-6 py-3.5 text-[13px] font-bold text-black transition-all duration-200 hover:brightness-110 sm:text-[15px]"
+              style={{ boxShadow: "var(--hero-cta-primary-shadow)" }}
+            >
+              Explore 8K Strong IPTV Plans
+            </Link>
+            <Link
+              href={enquiryWhatsApp("free-trial")}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl border px-6 py-3.5 text-[13px] font-bold transition-all duration-200 hover:border-[var(--hero-accent)] sm:text-[15px]"
+              style={{
+                borderColor: "var(--hero-btn-border)",
+                color: "var(--hero-heading)",
+              }}
+            >
+              Request a Free IPTV Trial
+            </Link>
+          </div>
+        </FadeIn>
       </Container>
     </section>
   );

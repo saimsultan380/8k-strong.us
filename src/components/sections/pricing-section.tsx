@@ -14,6 +14,13 @@ import {
   planEnquiryHref,
 } from "@/lib/plans";
 
+const PLAN_SUMMARY_ROWS = [
+  { plan: "1-Month Plan", duration: "1 Month", price: "$13.24", bestFor: "Short-term viewing" },
+  { plan: "3-Month Plan", duration: "3 Months", price: "$23.82", bestFor: "Flexible entertainment" },
+  { plan: "6-Month Plan", duration: "6 Months", price: "$33.10", bestFor: "Extended viewing" },
+  { plan: "12-Month Plan", duration: "12 Months", price: "$55.62", bestFor: "Long-term entertainment" },
+] as const;
+
 export function PricingSection() {
   return (
     <section
@@ -22,27 +29,82 @@ export function PricingSection() {
       style={{ backgroundColor: "var(--hero-base)" }}
     >
       <Container className="relative z-10">
-        <div className="mb-12 grid gap-6 md:mb-16 md:grid-cols-2 md:items-end md:gap-12">
+        <div className="mb-10 max-w-4xl md:mb-12">
           <FadeIn delay={0.05}>
             <h2
               className="text-3xl leading-tight font-bold tracking-tight sm:text-4xl md:text-[42px]"
               style={{ color: "var(--hero-heading)" }}
             >
-              Choose Your Strong8k IPTV Subscription Plan and Duration
+              Choose Your Strong 8K IPTV Subscription Plan
             </h2>
           </FadeIn>
           <FadeIn delay={0.1}>
-            <p
-              className="text-sm leading-[1.75] sm:text-[15px] md:text-right"
+            <div
+              className="mt-5 space-y-3 text-sm leading-[1.75] sm:text-[15px]"
               style={{ color: "var(--hero-muted)" }}
             >
-              Choose the subscription duration that suits your viewing. Every
-              plan includes the same available live-channel and on-demand
-              catalog. The prices below cover the complete selected term for one
-              connection, allowing one active stream at a time.
-            </p>
+              <p>
+                Find the right Strong 8K IPTV subscription for your entertainment needs. Whether you want a 1-month plan or a long-term premium IPTV subscription, Strong8K offers flexible options for viewers across the USA.
+              </p>
+              <p>
+                Every Strong IPTV plan includes access to the same available live TV channels and on-demand entertainment catalog. Choose your preferred subscription length and enjoy premium IPTV with flexible streaming options.
+              </p>
+            </div>
           </FadeIn>
         </div>
+
+        <FadeIn delay={0.12} className="mb-10">
+          <h3
+            className="mb-4 text-lg font-bold tracking-tight sm:text-xl"
+            style={{ color: "var(--hero-heading)" }}
+          >
+            Strong 8K Subscription Plans
+          </h3>
+          <div
+            className="overflow-x-auto rounded-2xl border"
+            style={{ borderColor: "var(--feature-card-border)" }}
+          >
+            <table className="w-full min-w-[540px] text-left text-sm">
+              <thead>
+                <tr style={{ borderBottom: "1px solid var(--feature-card-border)" }}>
+                  <th className="px-5 py-3.5 font-bold" style={{ color: "var(--hero-heading)" }}>
+                    Subscription Plan
+                  </th>
+                  <th className="px-5 py-3.5 font-bold" style={{ color: "var(--hero-heading)" }}>
+                    Duration
+                  </th>
+                  <th className="px-5 py-3.5 font-bold" style={{ color: "var(--hero-heading)" }}>
+                    Price (USD)
+                  </th>
+                  <th className="px-5 py-3.5 font-bold" style={{ color: "var(--hero-heading)" }}>
+                    Best For
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {PLAN_SUMMARY_ROWS.map((row) => (
+                  <tr
+                    key={row.plan}
+                    style={{ borderBottom: "1px solid var(--feature-card-border)" }}
+                  >
+                    <td className="px-5 py-3.5 font-semibold" style={{ color: "var(--hero-heading)" }}>
+                      {row.plan}
+                    </td>
+                    <td className="px-5 py-3.5" style={{ color: "var(--hero-muted)" }}>
+                      {row.duration}
+                    </td>
+                    <td className="px-5 py-3.5 font-semibold" style={{ color: "var(--hero-accent)" }}>
+                      {row.price}
+                    </td>
+                    <td className="px-5 py-3.5" style={{ color: "var(--hero-muted)" }}>
+                      {row.bestFor}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </FadeIn>
 
         <div className="grid w-full items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {PLAN_DURATIONS.map((plan, i) => (
@@ -80,13 +142,15 @@ export function PricingSection() {
                   {HOME_PLAN_FEATURES.map((feature) => (
                     <li
                       key={feature}
-                      className="flex items-start gap-3 text-[13px] leading-[1.55]"
+                      className="flex items-start gap-2.5 text-[13px] leading-[1.55]"
                     >
                       <span
-                        className="mt-[9px] h-px w-3 shrink-0"
-                        style={{ background: "var(--grad-brand)" }}
+                        className="shrink-0 font-bold"
+                        style={{ color: "var(--hero-accent)" }}
                         aria-hidden
-                      />
+                      >
+                        ✓
+                      </span>
                       <span style={{ color: "rgba(255, 255, 255)" }}>
                         {feature}
                       </span>
@@ -114,27 +178,12 @@ export function PricingSection() {
         </div>
 
         <FadeIn delay={0.2} className="mx-auto mt-10 max-w-3xl text-center">
-          <div
-            className="space-y-4 text-sm leading-[1.75] sm:text-[15px]"
+          <p
+            className="text-sm leading-[1.75] sm:text-[15px]"
             style={{ color: "var(--hero-muted)" }}
           >
-            <p>
-              For two, three, or four simultaneous streams, compare the
-              connection options on our{" "}
-              <Link
-                href={routes.subscriptionPlans}
-                className="font-semibold underline"
-                style={{ color: "var(--hero-heading)" }}
-              >
-                Pricing page
-              </Link>
-              .
-            </p>
-            <p>
-              All prices are in US dollars and cover the full selected
-              subscription term.
-            </p>
-          </div>
+            Looking for a Strong 8K IPTV subscription that fits your needs? Choose your preferred duration and get started with Strong8K.
+          </p>
           <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
             <Link
               href={routes.subscriptionPlans}

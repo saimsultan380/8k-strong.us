@@ -1,13 +1,11 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
 import { FadeIn } from "@/components/animation/fade-in";
 import { cn } from "@/lib/utils";
-import { routes } from "@/lib/routes";
 
 export type FaqItem = {
   id: string;
@@ -17,63 +15,75 @@ export type FaqItem = {
 
 const HOMEPAGE_FAQS: FaqItem[] = [
   {
-    id: "brand-name",
-    q: "Are Strong8k and Strong 8k the same name here?",
-    a: "Yes. Strong 8k is our brand, and Strong8k is the spelling without a space. Our US website is 8k-strong.us.",
+    id: "faq-1",
+    q: "1. What Is Strong 8K IPTV?",
+    a: "Strong 8K IPTV is an internet-based television streaming service offering access to 40,000+ live TV channels and 140,000+ movies and TV shows. It provides different entertainment categories, international content, and multiple streaming quality options through compatible devices.",
   },
   {
-    id: "provider",
-    q: "How do I identify the right provider?",
-    a: "Whether you searched for Strng IPTV 8K, Strong IPTV 8K, Strong IPTV, or StrongIPTV, check the exact website and support details before ordering. Our US website is 8k-strong.us.",
-  },
-  {
-    id: "every-channel",
-    q: "Does a premium IPTV subscription include every channel?",
-    a: "Check the actual offer and the content important to you. A premium description does not establish that every channel, local station, movie, or event is included.",
-  },
-  {
-    id: "choose-subscription",
-    q: "How do I choose the best IPTV subscription for my household?",
-    a: "Compare your required content, device compatibility, connection allowance, complete term price, player costs, and support. Test the relevant viewing before deciding.",
-  },
-  {
-    id: "multiple-devices",
-    q: "Can I watch on multiple devices?",
-    a: "Your connection allowance determines simultaneous streams. Confirm your devices and locations with support before ordering.",
-  },
-  {
-    id: "reviews",
-    q: "Can I read independent reviews?",
+    id: "faq-2",
+    q: "2. How Much Does a Strong 8K IPTV Subscription Cost?",
     a: (
-      <>
-        Yes. Check the exact provider, date, device, and account described. Our{" "}
-        <Link
-          href={routes.blogs}
-          className="font-semibold underline transition-colors hover:text-[var(--hero-accent)]"
-          style={{ color: "var(--hero-heading)" }}
-        >
-          Blogs page
-        </Link>{" "}
-        explains how to assess reviews and Reddit discussions.
-      </>
+      <div className="space-y-2">
+        <p>Strong 8K IPTV offers four subscription durations:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>1 Month: $13.24</li>
+          <li>3 Months: $23.82</li>
+          <li>6 Months: $33.10</li>
+          <li>12 Months: $55.62</li>
+        </ul>
+        <p>All plans include the same available content library, with one active streaming connection.</p>
+      </div>
     ),
   },
   {
-    id: "refund",
-    q: "Where are the refund terms?",
-    a: (
-      <>
-        Read the refund policy on our{" "}
-        <Link
-          href={`${routes.subscriptionPlans}#refund-policy`}
-          className="font-semibold underline transition-colors hover:text-[var(--hero-accent)]"
-          style={{ color: "var(--hero-heading)" }}
-        >
-          Pricing page
-        </Link>{" "}
-        before ordering.
-      </>
-    ),
+    id: "faq-3",
+    q: "3. Does Strong 8K IPTV Offer a Free Trial?",
+    a: "Yes, you can contact the Strong8K support team to request a free trial. It allows you to explore available channels, movies, TV shows, and streaming quality before purchasing a subscription.",
+  },
+  {
+    id: "faq-4",
+    q: "4. Which Devices Are Compatible with Strong 8K IPTV?",
+    a: "Strong8K supports compatible Amazon Fire TV devices, Android phones, Android TV boxes, Smart TVs, Apple devices, Windows PCs, and other supported streaming devices. Compatibility depends on the IPTV player and device operating system.",
+  },
+  {
+    id: "faq-5",
+    q: "5. Which IPTV Players Can I Use with Strong8K?",
+    a: "Depending on your device, you can use compatible IPTV applications such as TiviMate, IPTV Smarters Pro, XCIPTV, OTT Navigator, IPTVX, and VLC Media Player. The required player and login method depend on your device and subscription details.",
+  },
+  {
+    id: "faq-6",
+    q: "6. How Do I Install Strong 8K IPTV on Firestick?",
+    a: "Install the Downloader app by AFTVnews on your compatible Fire OS device and enter the installation code 4330396. Verify the download source with support before installing. Once configured, enter your subscription details to access the available content.",
+  },
+  {
+    id: "faq-7",
+    q: "7. Does Strong 8K IPTV Support 4K and 8K Streaming?",
+    a: "Strong 8K IPTV offers available HD, Full HD, and UHD content, depending on the source and device. Despite the brand name, not every channel or movie is streamed in native 8K resolution.",
+  },
+  {
+    id: "faq-8",
+    q: "8. How Many Devices Can I Use with One Strong 8K Subscription?",
+    a: "Strong8K offers subscription options with one to four simultaneous connections. The number of screens that can stream at the same time depends on your selected connection package. Installing the application on additional devices does not increase your connection allowance.",
+  },
+  {
+    id: "faq-9",
+    q: "9. Does Strong8K Include Live Sports and Movies?",
+    a: "Strong8K offers available live TV channels, sports programming, movies, and TV shows. Content availability can vary, so contact support or use a free trial to check your preferred channels and entertainment options.",
+  },
+  {
+    id: "faq-10",
+    q: "10. Does Strong 8K IPTV Support EPG and Catch-Up?",
+    a: "Yes, EPG information and catch-up functionality are available on supported content. However, these features are limited and may not work with every channel or program.",
+  },
+  {
+    id: "faq-11",
+    q: "11. How Can I Get Help with My Strong IPTV Subscription?",
+    a: "You can contact the Strong8K support team for assistance with subscription details, installation, compatible IPTV players, and basic troubleshooting. Customer support is available 24/7.",
+  },
+  {
+    id: "faq-12",
+    q: "12. How Can I Become a Strong 8K IPTV Reseller?",
+    a: "If you are interested in reselling Strong8K subscriptions, contact our team to learn about the Strong 8K Reseller Panel, available packages, pricing, and account setup requirements.",
   },
 ];
 
@@ -278,10 +288,10 @@ export function FaqSection() {
   return (
     <FaqAccordionSection
       faqs={HOMEPAGE_FAQS}
-      defaultOpenId="brand-name"
+      defaultOpenId="faq-1"
       eyebrow="FAQ"
       description=""
-      title="Answers to Common Questions About Your IPTV Subscription"
+      title="Frequently Asked Questions (FAQs)"
     />
   );
 }

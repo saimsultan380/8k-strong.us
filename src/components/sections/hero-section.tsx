@@ -58,16 +58,13 @@ export function HeroSection() {
               style={{ color: "var(--hero-muted)" }}
             >
               <p>
-                Strong8k brings available live television and on-demand entertainment to compatible devices. Explore 40,000+ live channels and 140,000+ VOD titles, with content requests and 24/7 customer support.
+                Experience premium entertainment with Strong 8K IPTV, a streaming service designed for viewers who want access to live TV channels, sports, movies, and TV shows in one place. Whether you are searching for 8K IPTV, Strong IPTV, or a reliable premium IPTV subscription, Strong8K USA brings your entertainment options together with flexible plans and convenient device compatibility.
               </p>
               <p>
-                Our premium IPTV service combines international viewing, movies, and series through a supported player on your own device. For viewers in the United States, start by checking the channels, titles, and events important to your household.
+                Enjoy a wide selection of entertainment, smooth streaming, and an easy setup experience. Choose Strong 8K IPTV and explore a premium IPTV service built around your viewing preferences.
               </p>
-              <p>
-                Choose a Strong8k IPTV subscription for one, three, six, or twelve months. Select the connection allowance you need for simultaneous viewing, then check available HD, Full HD, and UHD playback on your setup.
-              </p>
-              <p>
-                Contact support before ordering to confirm device compatibility, content availability, and your payment amount. You can request a free trial using your usual internet connection.
+              <p className="font-semibold" style={{ color: "var(--hero-accent)" }}>
+                Buy 12-month Strong 8K at $4.70 per month
               </p>
             </div>
           </HeroReveal>
@@ -80,7 +77,7 @@ export function HeroSection() {
                   className="flex min-h-11 items-center justify-center whitespace-nowrap rounded-xl bg-gradient-brand px-2.5 py-3 text-[12px] font-bold text-black transition-all duration-200 hover:brightness-110 sm:min-w-52 sm:px-7 sm:text-[14px]"
                   style={{ boxShadow: "var(--hero-cta-primary-shadow)" }}
                 >
-                  View Subscription Plans
+                  View Subscription Plan
                 </Link>
               </motion.div>
               <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="min-w-0 flex-[1.15] sm:flex-initial">
