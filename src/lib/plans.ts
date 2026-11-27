@@ -75,16 +75,12 @@ export const HOME_PLAN_FEATURES = [
 ] as const;
 
 export const PRICING_PLAN_FEATURES = [
-  "40,000+ available live channels.",
-  "140,000+ on-demand titles.",
-  "International and multilingual content.",
-  "HD, Full HD, and UHD sources where supported.",
-  "Movie and series requests, subject to availability.",
-  "Live event inquiries and updates.",
-  "Limited EPG and catch-up.",
-  "Our app for compatible Fire OS and Android devices.",
-  "Help with supported devices and players.",
-  "24/7 customer support.",
+  "40,000+ available live TV channels",
+  "140,000+ movies and TV shows on demand",
+  "International and multilingual content",
+  "HD, Full HD, and UHD options where supported",
+  "EPG information and limited catch-up on supported content",
+  "Compatible devices, setup assistance, and 24/7 customer support",
 ] as const;
 
 export function planEnquiryHref(months: number, connections: number) {

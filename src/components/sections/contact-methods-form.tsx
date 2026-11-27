@@ -1,33 +1,70 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { MessageCircle, Mail } from "lucide-react";
+import { MessageCircle, Mail, AlertTriangle } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { FadeIn } from "@/components/animation/fade-in";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
 import { siteConfig, whatsappUrl, whatsappUrlWithText } from "@/lib/site";
 
+const PREPARATION_TABLE = [
+  {
+    type: "Subscription Questions",
+    info: "Preferred subscription duration and the information you need about available plans",
+  },
+  {
+    type: "Installation Help",
+    info: "Device brand, model, operating system, and IPTV player",
+  },
+  {
+    type: "Login Problems",
+    info: "Order reference, application name, and the error message displayed",
+  },
+  {
+    type: "Buffering Issues",
+    info: "Device, IPTV player, internet connection type, and when the problem occurs",
+  },
+  {
+    type: "Missing Content",
+    info: "Exact channel, movie, or TV show name",
+  },
+  {
+    type: "Free Trial Request",
+    info: "Device model and preferred IPTV player",
+  },
+  {
+    type: "Reseller Enquiry",
+    info: "Preferred credit package and your reseller requirements",
+  },
+] as const;
+
 const ENQUIRY_TYPES = [
-  "Free trial",
-  "Subscription",
+  "Subscription Questions",
+  "Installation Help",
+  "Login Problems",
+  "Buffering Issues",
+  "Missing Content",
+  "Free Trial Request",
+  "Reseller Enquiry",
   "Renewal",
-  "Installation",
-  "Playback",
-  "Content request",
-  "Reseller pricing",
   "Refund",
 ];
 
 const DEVICES = [
-  "Firestick / Fire TV",
-  "Android TV / Android Phone",
-  "iPhone / iPad",
+  "Amazon Firestick & Fire TV",
+  "Android TV & Google TV",
+  "Android Phone / Tablet",
+  "Android TV Box",
   "Samsung Smart TV",
   "LG Smart TV",
-  "Windows PC",
-  "Mac",
+  "Other Smart TV",
+  "iPhone & iPad",
+  "Apple TV",
+  "Windows Computer",
+  "Mac & MacBook",
+  "Roku Device",
   "MAG Box",
-  "Other",
+  "Other Device",
 ];
 
 const inputClass =
@@ -64,6 +101,7 @@ export function ContactMethodsForm() {
     const whatsapp = String(data.get("whatsapp") || "").trim();
     const device = String(data.get("device") || "").trim();
     const enquiry = String(data.get("enquiry") || "").trim();
+    const orderRef = String(data.get("orderRef") || "").trim();
     const message = String(data.get("message") || "").trim();
 
     if (!email && !whatsapp) {
@@ -73,15 +111,18 @@ export function ContactMethodsForm() {
     setReplyError(false);
 
     const text = [
-      "Strong8k USA Contact Form",
+      "Strong 8K IPTV USA Contact Form",
       `Name: ${name}`,
       `Email: ${email || "Not provided"}`,
       `WhatsApp: ${whatsapp || "Not provided"}`,
       `Device: ${device}`,
       `Inquiry: ${enquiry}`,
-      planNote ? `Selected: ${planNote}` : "",
+      orderRef ? `Order Ref: ${orderRef}` : "",
+      planNote ? `Selected Plan: ${planNote}` : "",
       `Message: ${message}`,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
 
     window.open(whatsappUrlWithText(text), "_blank", "noopener,noreferrer");
     setSubmitted(true);
@@ -90,50 +131,139 @@ export function ContactMethodsForm() {
 
   return (
     <section
-      id="contact"
-      className="relative isolate overflow-hidden py-12 md:py-16"
+      id="contact-form"
+      className="relative isolate overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: "var(--hero-base)" }}
     >
       <Container className="relative z-10">
+        {/* What Information Should You Include When Contacting Strong 8K? */}
         <FadeIn delay={0.05}>
           <span
             className="text-[11px] font-bold uppercase tracking-[0.22em]"
             style={{ color: "var(--hero-accent)" }}
           >
-            Get in Touch
+            Preparation Checklist
           </span>
-        </FadeIn>
-        <FadeIn delay={0.1}>
           <h2
-            className="mt-3 max-w-3xl text-2xl font-bold leading-tight tracking-tight sm:text-3xl md:text-[36px]"
+            className="mt-3 text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-[42px]"
             style={{ color: "var(--hero-heading)" }}
           >
-            Send Your Inquiry With the Relevant Account Details
+            What Information Should You Include When Contacting Strong 8K?
           </h2>
+          <div
+            className="mt-4 max-w-3xl space-y-3 text-sm leading-[1.8] sm:text-[15px]"
+            style={{ color: "var(--hero-muted)" }}
+          >
+            <p>
+              Providing the right details helps our team understand your question and guide you more effectively.
+            </p>
+            <p>
+              Before sending your enquiry, prepare the information relevant to your issue.
+            </p>
+          </div>
         </FadeIn>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        {/* Preparation Table */}
+        <ScrollReveal direction="up" delay={0.1} once className="mt-8">
+          <div
+            className="overflow-hidden rounded-2xl border"
+            style={{
+              borderColor: "var(--feature-card-border)",
+              backgroundColor: "var(--feature-card-bg)",
+              boxShadow: "var(--feature-card-shadow)",
+            }}
+          >
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-sm">
+                <thead>
+                  <tr
+                    className="border-b"
+                    style={{
+                      borderColor: "var(--feature-card-border)",
+                      backgroundColor: "rgba(255, 255, 255, 0.03)",
+                    }}
+                  >
+                    <th
+                      className="px-6 py-4 font-bold uppercase tracking-wider text-xs sm:text-sm"
+                      style={{ color: "var(--hero-accent)", width: "30%" }}
+                    >
+                      Enquiry Type
+                    </th>
+                    <th
+                      className="px-6 py-4 font-bold uppercase tracking-wider text-xs sm:text-sm"
+                      style={{ color: "var(--hero-heading)" }}
+                    >
+                      Useful Information to Provide
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y" style={{ borderColor: "var(--feature-card-border)" }}>
+                  {PREPARATION_TABLE.map((row) => (
+                    <tr
+                      key={row.type}
+                      className="transition-colors hover:bg-white/[0.02]"
+                    >
+                      <td
+                        className="px-6 py-4 font-semibold text-xs sm:text-sm"
+                        style={{ color: "var(--hero-heading)" }}
+                      >
+                        {row.type}
+                      </td>
+                      <td
+                        className="px-6 py-4 text-xs sm:text-sm leading-relaxed"
+                        style={{ color: "var(--hero-muted)" }}
+                      >
+                        {row.info}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Security / Privacy Warning */}
+        <FadeIn delay={0.15}>
+          <div
+            className="mt-6 flex items-start gap-3 rounded-xl border p-4 text-xs leading-[1.7] sm:text-sm"
+            style={{
+              borderColor: "rgba(245, 158, 11, 0.3)",
+              backgroundColor: "rgba(245, 158, 11, 0.05)",
+              color: "var(--hero-muted)",
+            }}
+          >
+            <AlertTriangle className="h-5 w-5 shrink-0 text-amber-500" />
+            <p>
+              For account-related issues, provide your order reference where necessary. Never share your password, payment card number, security code, or private playlist URL through public messages.
+            </p>
+          </div>
+        </FadeIn>
+
+        {/* Contact Methods Cards */}
+        <div className="mt-12 grid gap-5 sm:grid-cols-2">
           <ScrollReveal direction="up" delay={0.05} once>
             <a
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex h-full flex-col rounded-2xl border p-5 transition-colors hover:border-[var(--hero-accent)] sm:p-6"
+              className="flex h-full flex-col rounded-2xl border p-6 transition-colors hover:border-[var(--hero-accent)]"
               style={{
                 borderColor: "var(--feature-card-border)",
-                backgroundColor: "transparent",
+                backgroundColor: "var(--feature-card-bg)",
+                boxShadow: "var(--feature-card-shadow)",
               }}
             >
               <MessageCircle
-                className="h-5 w-5"
+                className="h-6 w-6"
                 style={{ color: "var(--hero-accent)" }}
                 strokeWidth={1.75}
               />
-              <p className="mt-4 text-base font-bold" style={{ color: "var(--hero-heading)" }}>
-                WhatsApp
+              <p className="mt-4 text-lg font-bold" style={{ color: "var(--hero-heading)" }}>
+                Direct WhatsApp Support
               </p>
-              <p className="mt-2 text-sm leading-[1.7]" style={{ color: "var(--feature-body)" }}>
-                WhatsApp: {siteConfig.phone}. Customer support is available 24/7.
+              <p className="mt-2 text-sm leading-[1.7]" style={{ color: "var(--hero-muted)" }}>
+                WhatsApp: {siteConfig.phone}. Customer support is available 24/7 for fast responses.
               </p>
             </a>
           </ScrollReveal>
@@ -141,75 +271,60 @@ export function ContactMethodsForm() {
           <ScrollReveal direction="up" delay={0.1} once>
             <a
               href={`mailto:${siteConfig.email}`}
-              className="flex h-full flex-col rounded-2xl border p-5 transition-colors hover:border-[var(--hero-accent)] sm:p-6"
+              className="flex h-full flex-col rounded-2xl border p-6 transition-colors hover:border-[var(--hero-accent)]"
               style={{
                 borderColor: "var(--feature-card-border)",
-                backgroundColor: "transparent",
+                backgroundColor: "var(--feature-card-bg)",
+                boxShadow: "var(--feature-card-shadow)",
               }}
             >
               <Mail
-                className="h-5 w-5"
+                className="h-6 w-6"
                 style={{ color: "var(--hero-accent)" }}
                 strokeWidth={1.75}
               />
-              <p className="mt-4 text-base font-bold" style={{ color: "var(--hero-heading)" }}>
-                Email
+              <p className="mt-4 text-lg font-bold" style={{ color: "var(--hero-heading)" }}>
+                Email Support
               </p>
-              <p className="mt-2 text-sm leading-[1.7]" style={{ color: "var(--feature-body)" }}>
-                Email: {siteConfig.email}. Leave out your account password.
+              <p className="mt-2 text-sm leading-[1.7]" style={{ color: "var(--hero-muted)" }}>
+                Email: {siteConfig.email}. Leave out your account password and sensitive payment data.
               </p>
             </a>
           </ScrollReveal>
         </div>
 
-        <div className="mt-6 space-y-2 text-sm leading-[1.7]" style={{ color: "var(--hero-muted)" }}>
-          <p>
-            For renewal inquiries, include the existing account reference and the duration and connections you want.
-          </p>
-          <p>
-            For refund requests, identify the account concerned and review the applicable seven-day window.{" "}
-            <a
-              href="/pricing#refund-policy"
-              className="font-semibold underline transition-colors hover:text-[var(--hero-accent)]"
+        {/* Interactive Form */}
+        <div className="mt-12 rounded-3xl border p-8 md:p-12"
+          style={{
+            borderColor: "var(--feature-card-border)",
+            backgroundColor: "var(--feature-card-bg)",
+            boxShadow: "var(--feature-card-shadow)",
+          }}
+        >
+          <FadeIn delay={0.1}>
+            <h3
+              className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl"
               style={{ color: "var(--hero-heading)" }}
             >
-              Read the Refund Policy
-            </a>
-          </p>
-        </div>
+              Send Your Message to Strong 8K Support
+            </h3>
+            <p className="mt-3 text-sm leading-[1.75]" style={{ color: "var(--hero-muted)" }}>
+              Include the information relevant to your inquiry. Leave out your account password.
+            </p>
+          </FadeIn>
 
-        <FadeIn delay={0.15}>
-          <h2
-            className="mt-10 text-2xl font-bold leading-tight tracking-tight sm:text-3xl"
-            style={{ color: "var(--hero-heading)" }}
-          >
-            Your Message
-          </h2>
-          <p className="mt-3 text-sm leading-[1.75]" style={{ color: "var(--hero-muted)" }}>
-            Include the information relevant to your inquiry. Leave out your account password.
-          </p>
-        </FadeIn>
-
-        <ScrollReveal direction="up" delay={0.1} once>
-          <form
-            onSubmit={handleSubmit}
-            className="mt-6 rounded-2xl border p-5 sm:p-7 md:p-8"
-            style={{
-              borderColor: "var(--feature-card-border)",
-              backgroundColor: "transparent",
-            }}
-          >
-            <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={handleSubmit} className="mt-8">
+            <div className="grid gap-5 sm:grid-cols-2">
               <label className="block space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                  Name
+                  Your Name
                 </span>
                 <input
                   name="name"
                   type="text"
                   required
                   autoComplete="name"
-                  placeholder="Your name"
+                  placeholder="Your full name"
                   className={inputClass}
                   style={inputStyle}
                 />
@@ -217,13 +332,13 @@ export function ContactMethodsForm() {
 
               <label className="block space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                  Email
+                  Email Address
                 </span>
                 <input
                   name="email"
                   type="email"
                   autoComplete="email"
-                  placeholder="you@strong8k.com"
+                  placeholder="you@example.com"
                   className={inputClass}
                   style={inputStyle}
                 />
@@ -231,7 +346,7 @@ export function ContactMethodsForm() {
 
               <label className="block space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                  WhatsApp Number
+                  WhatsApp / Phone Number
                 </span>
                 <input
                   name="whatsapp"
@@ -245,7 +360,20 @@ export function ContactMethodsForm() {
 
               <label className="block space-y-2">
                 <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                  Device and player
+                  Order Reference (If Applicable)
+                </span>
+                <input
+                  name="orderRef"
+                  type="text"
+                  placeholder="e.g. STR-8K-12345"
+                  className={inputClass}
+                  style={inputStyle}
+                />
+              </label>
+
+              <label className="block space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
+                  Device & IPTV Player
                 </span>
                 <select
                   name="device"
@@ -264,77 +392,78 @@ export function ContactMethodsForm() {
                   ))}
                 </select>
               </label>
+
+              <label className="block space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
+                  Enquiry Type
+                </span>
+                <select
+                  name="enquiry"
+                  required
+                  defaultValue=""
+                  className={inputClass}
+                  style={inputStyle}
+                >
+                  <option value="" disabled>
+                    Select an enquiry type
+                  </option>
+                  {ENQUIRY_TYPES.map((type) => (
+                    <option key={type} value={type} style={{ color: "#000" }}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
 
-            <label className="mt-4 block space-y-2">
+            <label className="mt-5 block space-y-2">
               <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                Inquiry type
-              </span>
-              <select
-                name="enquiry"
-                required
-                defaultValue=""
-                className={inputClass}
-                style={inputStyle}
-              >
-                <option value="" disabled>
-                  Select an inquiry type
-                </option>
-                {ENQUIRY_TYPES.map((type) => (
-                  <option key={type} value={type} style={{ color: "#000" }}>
-                    {type}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            <label className="mt-4 block space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--hero-muted)" }}>
-                Message
+                Message & Problem Details
               </span>
               <textarea
                 name="message"
                 required
                 rows={4}
-                placeholder="Free trial, subscription, renewal, installation, playback, content request, reseller pricing, refund"
+                placeholder="Describe your question or issue in detail. If technical, include the error message and when it happens."
                 className={`${inputClass} resize-y`}
                 style={inputStyle}
               />
             </label>
 
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="submit"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl px-7 py-3.5 text-sm font-bold transition-all duration-200 hover:brightness-110 sm:text-[15px]"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-7 py-3.5 text-sm font-bold transition-all duration-200 hover:brightness-110 sm:text-[15px]"
                 style={{
                   background: "var(--hero-cta-primary-bg)",
                   boxShadow: "var(--hero-cta-primary-shadow)",
                   color: "var(--hero-cta-primary-fg)",
                 }}
               >
-                Open My Inquiry in WhatsApp
+                <MessageCircle className="h-4 w-4" />
+                Open My Enquiry in WhatsApp
               </button>
               {submitted ? (
-                <p className="text-sm" style={{ color: "var(--hero-accent)" }}>
-                  Your inquiry is ready in WhatsApp. Send it there to reach the team.
+                <p className="text-sm font-medium" style={{ color: "var(--hero-accent)" }}>
+                  Your enquiry is ready in WhatsApp. Send it there to reach our support team.
                 </p>
               ) : null}
               {replyError ? (
-                <p className="text-sm" style={{ color: "var(--hero-accent)" }}>
-                  Add an email address or a WhatsApp number so we can reply.
+                <p className="text-sm font-medium" style={{ color: "#ef4444" }}>
+                  Please provide an email address or WhatsApp number so we can reply.
                 </p>
               ) : null}
             </div>
             {planNote ? (
               <p className="mt-4 text-sm" style={{ color: "var(--hero-heading)" }}>
-                This inquiry includes {planNote}.
+                This inquiry includes selected details: {planNote}.
               </p>
             ) : null}
             <p className="mt-4 text-xs leading-[1.7]" style={{ color: "var(--hero-muted)" }}>
-              This form prepares your message and opens WhatsApp. Review the details there before sending them to support.
+              This form prepares your message and opens WhatsApp directly. Review the details there before sending them to support.
             </p>
           </form>
-        </ScrollReveal>
+        </div>
       </Container>
     </section>
   );

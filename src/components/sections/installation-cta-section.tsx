@@ -18,8 +18,9 @@ export function InstallationCtaSection() {
         <div
           className="mx-auto max-w-4xl rounded-2xl border px-6 py-12 text-center sm:px-10 sm:py-14 md:px-14 md:py-16"
           style={{
-            backgroundColor: "transparent",
+            backgroundColor: "var(--feature-card-bg)",
             borderColor: "var(--feature-card-border)",
+            boxShadow: "var(--feature-card-shadow)",
           }}
         >
           <FadeIn delay={0.05}>
@@ -27,7 +28,7 @@ export function InstallationCtaSection() {
               className="text-[11px] font-bold uppercase tracking-[0.22em]"
               style={{ color: "var(--hero-accent)" }}
             >
-              Ready to Stream
+              Get Started
             </span>
           </FadeIn>
 
@@ -36,46 +37,56 @@ export function InstallationCtaSection() {
               className="mx-auto mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-[42px]"
               style={{ color: "var(--hero-heading)" }}
             >
-              Get Installation Help for Your Device and Player
+              Your Device Is Ready. Now Make Every Stream Count!
             </h2>
           </FadeIn>
 
           <FadeIn delay={0.15}>
-            <div className="mx-auto mt-7 max-w-[680px] space-y-4 text-[15px] leading-[1.8]">
+            <div className="mx-auto mt-7 max-w-[700px] space-y-4 text-[15px] leading-[1.8] sm:text-base">
               <p style={{ color: "var(--hero-muted)" }}>
-                Customer support is available 24/7. Send your device make and model, player name, installation step, and any error shown. For playback problems, explain whether other content works. Hide passwords and full private playlist links in screenshots.
+                Setting up IPTV doesn&apos;t have to be complicated. With the right
+                installation guide and a compatible IPTV player, you can get
+                Strong 8K ready on your preferred device and explore a wide range
+                of live TV channels, movies, and TV shows.
+              </p>
+              <p style={{ color: "var(--hero-muted)" }}>
+                Need help choosing a player, entering your login details, or
+                completing your setup? Our support team is available to guide you
+                through the process and help you get started.
+              </p>
+              <p
+                className="pt-2 text-base font-bold sm:text-lg"
+                style={{ color: "var(--hero-heading)" }}
+              >
+                Get Connected With Strong 8K Today!
               </p>
             </div>
           </FadeIn>
 
           <ScrollReveal direction="up" delay={0.1} once>
-            <div className="mt-10 flex flex-row items-center justify-center gap-3">
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="flex-1 sm:flex-initial">
+            <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
+                <Link
+                  href={routes.subscriptionPlans}
+                  className="flex min-h-12 w-full items-center justify-center rounded-xl bg-gradient-brand px-8 py-3.5 text-[14px] font-bold text-black transition-all duration-200 hover:brightness-110 sm:w-auto sm:text-[15px]"
+                  style={{ boxShadow: "var(--hero-cta-primary-shadow)" }}
+                >
+                  Explore Strong 8K IPTV Plans
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="w-full sm:w-auto">
                 <Link
                   href={enquiryWhatsApp("installation")}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex min-h-12 items-center justify-center rounded-xl px-4 py-3.5 text-[13px] font-bold transition-all duration-200 hover:brightness-110 sm:px-8 sm:text-[15px]"
-                  style={{
-                    background: "var(--hero-cta-primary-bg)",
-                    boxShadow: "var(--hero-cta-primary-shadow)",
-                    color: "var(--hero-cta-primary-fg)",
-                  }}
-                >
-                  Contact Installation Support
-                </Link>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }} className="flex-1 sm:flex-initial">
-                <Link
-                  href={routes.subscriptionPlans}
-                  className="flex min-h-12 items-center justify-center rounded-xl border px-4 py-3.5 text-[13px] font-semibold transition-all duration-200 hover:border-[var(--hero-accent)] sm:px-8 sm:text-[15px]"
+                  className="flex min-h-12 w-full items-center justify-center rounded-xl border px-8 py-3.5 text-[14px] font-bold transition-all duration-200 hover:border-[var(--hero-accent)] sm:w-auto sm:text-[15px]"
                   style={{
                     borderColor: "var(--hero-btn-border)",
-                    color: "var(--hero-cta-secondary-text)",
+                    color: "var(--hero-heading)",
                     backgroundColor: "transparent",
                   }}
                 >
-                  View Subscription Plans
+                  Get Installation Support
                 </Link>
               </motion.div>
             </div>

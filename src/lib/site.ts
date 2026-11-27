@@ -67,10 +67,14 @@ export function enquiryWhatsApp(enquiry: string): string {
 /** Exact SERP titles (shown in Google + browser tab) */
 export const pageTitles = {
   home: "Strong8k - Premium UHD IPTV Subscription With 40k+ Channels",
-  subscriptionPlans: "Strong8k IPTV Pricing | Plans & Connections",
-  installationGuide: "Strong8k Installation Guide | Apps & Device Setup",
-  resellerPanel: "Strong 8k Reseller Panel | Credits & Branding",
-  contactUs: "Contact Strong8k | Free Trial & Customer Support",
+  subscriptionPlans:
+    "Strong 8K IPTV Subscription Plans | Buy Premium IPTV in USA",
+  installationGuide:
+    "Strong 8K IPTV Setup Guide: Install on Any Compatible Device",
+  resellerPanel:
+    "Strong8K Reseller Panel & Buy Strong 8K Credits at Discount",
+  contactUs:
+    "Contact Strong 8k IPTV USA for Free Trials and IPTV Support",
   blogs: "Strong 8k IPTV Guides | Setup, Reviews & Help",
   notFound: "Page Not Found | Strong 8k",
 } as const;
@@ -213,13 +217,13 @@ export const pageKeywords = {
 export const pageDescriptions = {
   home: "Strong 8k IPTV: 40,000+ channels and 140,000+ VOD titles. Compare Strong8k plans, explore UHD viewing, and request a free trial.",
   subscriptionPlans:
-    "Compare Strong 8k IPTV plans for 1, 3, 6, or 12 months. View USD prices for one to four connections and read the seven-day refund policy.",
+    "Choose your Strong 8K IPTV subscription at the best price. Explore premium IPTV subscription plans with live TV, sports, movies & HD, Full HD & UHD streaming",
   installationGuide:
-    "Install Strong 8k with app code 4330396 or a compatible player. Find device setup steps, login instructions, and playback help.",
+    "Learn how to install Strong 8K IPTV on Firestick, Smart TVs, Android, iPhone, Apple TV, Roku, Windows and Mac with clear setup steps and tips for every user.",
   resellerPanel:
-    "Start a Strong 8k reseller panel with 120 credits. Ask about credit prices, white label branding, domain options, VPS setup, and support.",
+    "Get a Strong 8K reseller panel with 120, 240 or 360 credits. Manage IPTV customers, subscriptions, renewals, and grow your Strong8K reseller panel business",
   contactUs:
-    "Contact Strong 8k for a free trial, setup help, renewals, content requests, or reseller pricing. Customer support is available 24/7.",
+    "Contact Strong 8K IPTV for subscription help, installation support, device compatibility, technical assistance, reseller enquiries & free trial information",
   blogs:
     "Read Strong 8k IPTV guides covering setup, Reddit reviews, buffering, Xtream Codes, EPG, catch-up, and subscription questions.",
   notFound:

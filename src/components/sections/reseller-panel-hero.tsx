@@ -3,9 +3,16 @@
 import { Container } from "@/components/layout/container";
 import { HeroReveal } from "@/components/animation/hero-reveal";
 import { HeroTitleReveal } from "@/components/animation/hero-title-reveal";
-
 import Link from "next/link";
 import { enquiryWhatsApp } from "@/lib/site";
+import { motion } from "framer-motion";
+
+const HIGHLIGHTS = [
+  "IPTV Reseller Panel",
+  "Customer Management",
+  "Credit Management",
+  "Reseller Support",
+] as const;
 
 export function ResellerPanelHero() {
   return (
@@ -33,54 +40,84 @@ export function ResellerPanelHero() {
         </HeroReveal>
 
         <HeroTitleReveal
-          className="mx-auto max-w-[960px] text-center text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl md:text-[48px] lg:text-[54px]"
+          className="mx-auto max-w-[980px] text-center text-3xl font-bold leading-[1.14] tracking-tight sm:text-4xl md:text-[44px] lg:text-[50px]"
           style={{ color: "var(--hero-heading)" }}
-          lines={["Strong8k Reseller Panel With Credits and Custom White Label Branding"]}
+          lines={[
+            "Get the Strong8K Reseller Panel, Buy Strong 8K Credits & Become an 8K Reseller",
+          ]}
         />
 
         <HeroReveal delay={0.18}>
-          <div className="mx-auto mt-6 max-w-[760px] space-y-4 text-sm leading-[1.75] sm:text-[15px] md:text-base">
+          <div className="mx-auto mt-6 max-w-[780px] space-y-4 text-sm leading-[1.8] sm:text-[15px] md:text-base">
             <p style={{ color: "var(--hero-muted)" }}>
-              Manage customer subscriptions through the Strong 8k reseller panel.
+              Start and manage your IPTV reseller business with the Strong8K
+              reseller panel. Purchase reseller credits, create customer
+              subscriptions, manage renewals, and organise your customer
+              accounts through one central dashboard.
             </p>
             <p style={{ color: "var(--hero-muted)" }}>
-              Purchase credits, organize customer access, and set your retail prices. The minimum opening purchase required to create a panel is 120 credits.
-            </p>
-            <p style={{ color: "var(--hero-muted)" }}>
-              After payment confirmation, we activate access using your supplied email address and username.
-            </p>
-            <p style={{ color: "var(--hero-muted)" }}>
-              Ask about white label branding, personal domains, branded panel URLs, VPS arrangements, and supported service addresses for VPN users.
+              Whether you are starting as a Strong 8K reseller or expanding an
+              existing IPTV business, choose a credit package that matches your
+              requirements. You can also enquire about custom branding, personal
+              domains, VPS arrangements, and other available reseller options.
             </p>
           </div>
         </HeroReveal>
 
         <HeroReveal variant="cta" delay={0.34}>
-          <div className="mt-8 flex flex-row items-center justify-center gap-3">
-            <Link
-              href={enquiryWhatsApp("reseller-pricing")}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex min-h-12 flex-1 items-center justify-center rounded-xl px-4 py-3.5 text-[13px] font-bold transition-all duration-200 hover:brightness-110 sm:flex-initial sm:px-7 sm:text-[15px]"
-              style={{
-                background: "var(--hero-cta-primary-bg)",
-                boxShadow: "var(--hero-cta-primary-shadow)",
-                color: "var(--hero-cta-primary-fg)",
-              }}
-            >
-              Request Reseller Pricing
-            </Link>
-            <a
-              href="#reseller-plans"
-              className="flex min-h-12 flex-1 items-center justify-center rounded-xl border px-4 py-3.5 text-[13px] font-semibold transition-all duration-200 hover:border-[var(--hero-accent)] sm:flex-initial sm:px-7 sm:text-[15px]"
-              style={{
-                borderColor: "var(--hero-btn-border)",
-                color: "var(--hero-cta-secondary-text)",
-                backgroundColor: "transparent",
-              }}
-            >
-              See Credit Requirements
-            </a>
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+              <a
+                href="#reseller-packages"
+                className="flex min-h-12 w-full max-w-xs items-center justify-center rounded-xl bg-gradient-brand px-7 py-3.5 text-[14px] font-bold text-black transition-all duration-200 hover:brightness-110 sm:w-auto sm:max-w-none sm:text-[15px]"
+                style={{
+                  boxShadow: "var(--hero-cta-primary-shadow)",
+                }}
+              >
+                Get Reseller Access
+              </a>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}>
+              <Link
+                href={enquiryWhatsApp("reseller-pricing")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 w-full max-w-xs items-center justify-center rounded-xl border px-7 py-3.5 text-[14px] font-bold transition-all duration-200 hover:border-[var(--hero-accent)] sm:w-auto sm:max-w-none sm:text-[15px]"
+                style={{
+                  borderColor: "var(--hero-btn-border)",
+                  color: "var(--hero-heading)",
+                  backgroundColor: "transparent",
+                }}
+              >
+                Contact Our Team
+              </Link>
+            </motion.div>
+          </div>
+        </HeroReveal>
+
+        <HeroReveal delay={0.42}>
+          <div
+            className="mx-auto mt-12 flex max-w-4xl flex-wrap items-center justify-center gap-2 border-y py-4 sm:gap-6"
+            style={{ borderColor: "var(--feature-card-border)" }}
+          >
+            {HIGHLIGHTS.map((item, index) => (
+              <div key={item} className="flex items-center gap-2">
+                {index > 0 && (
+                  <span
+                    className="hidden text-xs sm:inline"
+                    style={{ color: "var(--hero-accent)" }}
+                  >
+                    |
+                  </span>
+                )}
+                <span
+                  className="text-xs font-semibold sm:text-sm"
+                  style={{ color: "var(--hero-muted)" }}
+                >
+                  {item}
+                </span>
+              </div>
+            ))}
           </div>
         </HeroReveal>
       </Container>

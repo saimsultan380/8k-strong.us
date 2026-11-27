@@ -1,6 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/layout/container";
 import { HeroReveal } from "@/components/animation/hero-reveal";
 import { HeroTitleReveal } from "@/components/animation/hero-title-reveal";
@@ -22,29 +21,43 @@ export function SubscriptionPlansHero() {
               boxShadow: "var(--glass-shadow)",
             }}
           >
-            <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: "var(--hero-accent)" }} />
-            <span className="text-[11px] font-bold uppercase tracking-[0.2em]" style={{ color: "var(--hero-accent)" }}>
-              Pricing
+            <span
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ backgroundColor: "var(--hero-accent)" }}
+            />
+            <span
+              className="text-[11px] font-bold uppercase tracking-[0.2em]"
+              style={{ color: "var(--hero-accent)" }}
+            >
+              Subscription Plans
             </span>
           </div>
         </HeroReveal>
 
         <HeroTitleReveal
-          className="mx-auto max-w-[920px] text-center text-3xl font-bold leading-[1.12] tracking-tight sm:text-4xl md:text-[44px] lg:text-[48px]"
+          className="mx-auto max-w-[960px] text-center text-3xl font-bold leading-[1.14] tracking-tight sm:text-4xl md:text-[44px] lg:text-[48px]"
           style={{ color: "var(--hero-heading)" }}
-          lines={["Strong 8k IPTV Subscription Plans for Every USA Household"]}
+          lines={[
+            "Strong 8K IPTV Subscription Plans | Buy Premium IPTV in the USA",
+          ]}
         />
 
         <HeroReveal delay={0.18}>
-          <div className="mx-auto mt-6 max-w-[750px] space-y-4 text-sm leading-[1.8] sm:text-[15px] md:text-base">
+          <div className="mx-auto mt-6 max-w-[780px] space-y-4 text-sm leading-[1.8] sm:text-[15px] md:text-base">
             <p style={{ color: "var(--hero-muted)" }}>
-              Choose a Strong 8k IPTV subscription with 40,000+ live channels, 140,000+ VOD titles, and 24/7 customer support.
+              Choose a Strong 8K IPTV Subscription and explore a wide range of
+              entertainment options at competitive prices. Get access to 40,000+
+              live TV channels and 140,000+ movies and TV shows, including sports,
+              international programming, and on-demand entertainment. Choose
+              from flexible 1, 3, 6, or 12-month IPTV plans and find the right
+              subscription for your viewing needs.
             </p>
-            <p style={{ color: "var(--hero-muted)" }}>
-              Select how long you want access and how many streams you need playing simultaneously. Every duration includes the same available catalog and service features.
-            </p>
-            <p style={{ color: "var(--hero-muted)" }}>
-              Prices are shown in US dollars, USD. Each amount covers the complete selected term.
+            <p
+              className="font-semibold"
+              style={{ color: "var(--hero-heading)" }}
+            >
+              Contact Strong8K today to request your free IPTV trial and explore
+              the available subscription options!
             </p>
           </div>
         </HeroReveal>
@@ -54,14 +67,12 @@ export function SubscriptionPlansHero() {
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
               <a
                 href="#pricing"
-                className="flex w-full max-w-xs items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-bold text-white transition-all duration-200 hover:brightness-110 sm:w-auto sm:max-w-none sm:text-[15px]"
+                className="flex w-full max-w-xs items-center justify-center rounded-xl bg-gradient-brand px-7 py-3.5 text-sm font-bold text-black transition-all duration-200 hover:brightness-110 sm:w-auto sm:max-w-none sm:text-[15px]"
                 style={{
-                  background: "var(--hero-cta-primary-bg)",
                   boxShadow: "var(--hero-cta-primary-shadow)",
                 }}
               >
-                View Subscription Options
-                <ArrowRight className="h-4 w-4 opacity-75" />
+                View IPTV Subscription Plans
               </a>
             </motion.div>
             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
@@ -69,14 +80,27 @@ export function SubscriptionPlansHero() {
                 href={enquiryWhatsApp("free-trial")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex w-full max-w-xs items-center justify-center gap-2 rounded-xl border px-7 py-3.5 text-sm font-semibold transition-all duration-200 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent)] sm:w-auto sm:max-w-none sm:text-[15px]"
+                className="flex w-full max-w-xs items-center justify-center rounded-xl border px-7 py-3.5 text-sm font-bold transition-all duration-200 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent)] sm:w-auto sm:max-w-none sm:text-[15px]"
                 style={{
                   borderColor: "var(--hero-btn-border)",
-                  color: "var(--hero-cta-secondary-text)",
+                  color: "var(--hero-heading)",
                   backgroundColor: "var(--hero-pill-bg)",
                 }}
               >
-                Request Your Free Trial
+                Get Your Free IPTV Trial
+              </Link>
+            </motion.div>
+            <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+              <Link
+                href={routes.installationGuide}
+                className="flex w-full max-w-xs items-center justify-center rounded-xl border px-7 py-3.5 text-sm font-bold transition-all duration-200 hover:border-[var(--hero-accent)] hover:text-[var(--hero-accent)] sm:w-auto sm:max-w-none sm:text-[15px]"
+                style={{
+                  borderColor: "var(--hero-btn-border)",
+                  color: "var(--hero-heading)",
+                  backgroundColor: "var(--hero-pill-bg)",
+                }}
+              >
+                IPTV Setup Guide
               </Link>
             </motion.div>
           </div>

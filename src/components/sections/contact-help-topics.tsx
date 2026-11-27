@@ -1,99 +1,106 @@
 "use client";
 
-import Link from "next/link";
 import { Container } from "@/components/layout/container";
-import { routes } from "@/lib/routes";
 import { FadeIn } from "@/components/animation/fade-in";
 import { ScrollReveal } from "@/components/animation/scroll-reveal";
 
-const linkClass = "font-semibold underline transition-colors hover:text-[var(--hero-accent)]";
-
 const TOPICS = [
   {
-    title: "Ask About the Right Subscription for Your Household",
-    body: (
-      <>
-        Tell us whether you want one, three, six, or twelve months and how many streams need to play simultaneously. Include the devices and locations involved. We can check compatibility and confirm your selected plan’s total. Website prices are displayed in US dollars and cover the full selected term.{" "}
-        <Link href={routes.subscriptionPlans} className={linkClass} style={{ color: "var(--hero-heading)" }}>
-          View Subscription Prices
-        </Link>
-      </>
-    ),
+    title: "IPTV Subscription Questions",
+    description:
+      "Need help choosing a Strong 8K IPTV subscription? Ask about available plans, subscription durations, pricing, activation, and general service information.",
   },
   {
-    title: "Get Strong8k Installation Help for Your Supported Device",
-    body: (
-      <>
-        Send the device make and model, operating system, player name, and installation step you reached. The current app code for compatible Fire OS and Android devices is 4330396. The earlier version used 439873. Include the exact error or a screenshot with credentials hidden.{" "}
-        <Link href={routes.installationGuide} className={linkClass} style={{ color: "var(--hero-heading)" }}>
-          Read the Installation Guide
-        </Link>
-      </>
-    ),
+    title: "Device Compatibility",
+    description:
+      "Not sure if your Firestick, Android TV, Smart TV, Apple TV, iPhone, or another device is compatible? Share your device model so we can guide you towards the relevant setup information.",
   },
   {
-    title: "Request Your Favorite Movies, Series and Missing Episodes",
-    body: "Provide the exact title and release year. For a series, include season and episode numbers. Mention your preferred audio language and subtitle requirements. We will check whether the content is available to add. Timing depends on the title and source. If an existing item fails to play, include your device and player details.",
+    title: "Installation & Setup Assistance",
+    description:
+      "Having difficulty installing an IPTV player or configuring your account? Tell us which device and application you're using so we can direct you to the appropriate installation instructions.",
   },
   {
-    title: "Check Current Channel Availability and Live Event Updates",
-    body: "For a channel, provide the network or station name. Include your city or ZIP code when asking about a local US station. For an event, send its name, date, scheduled start time, and time zone. Support can check current information and explain availability. Confirm essential viewing before choosing a subscription.",
+    title: "Account & Login Support",
+    description:
+      "Having trouble accessing your account or finding your login information? Contact support with your order reference and a description of the issue.",
   },
   {
-    title: "Report Playback Problems With the Details We Need",
-    body: "Include your account or order reference, device model and player, affected channel or title, date, time, and time zone, error message or playback behavior, whether other content works, whether another device is streaming, Wi-Fi or wired connection, and checks already completed. Keep passwords and complete playlist links private.",
+    title: "Streaming & Playback Issues",
+    description:
+      "Experiencing buffering, channels not loading, playback errors, or missing content? Share the problem and your device details to help us identify the next troubleshooting step.",
   },
   {
-    title: "Ask About Strong8k Reseller Pricing and Branding Options",
-    body: (
-      <>
-        The minimum opening reseller purchase is 120 credits. Tell us the quantity you want and any personal domain, white label branding, panel URL, VPS, or VPN-compatible address requirements. Panel activation uses the email address and username you supply after payment confirmation.{" "}
-        <Link href={routes.resellerPanel} className={linkClass} style={{ color: "var(--hero-heading)" }}>
-          View Reseller Information
-        </Link>
-      </>
-    ),
+    title: "Free Trial Enquiries",
+    description:
+      "Want to explore Strong 8K before purchasing? Contact our team to ask about trial availability, access requirements, and how to test the service on your compatible device.",
   },
-];
+  {
+    title: "Reseller Enquiries",
+    description:
+      "Interested in becoming a Strong 8K IPTV reseller? Ask about available reseller credit packages, panel access, activation, and reseller requirements.",
+  },
+  {
+    title: "Content & Channel Questions",
+    description:
+      "Looking for a particular channel, movie, TV show, or live event? Send us the content name so we can help you check its availability.",
+  },
+] as const;
 
 export function ContactHelpTopics() {
   return (
     <section
-      id="what-we-help-with"
-      className="relative isolate overflow-hidden py-12 md:py-16"
+      id="how-can-we-help"
+      className="relative isolate overflow-hidden py-16 md:py-24"
       style={{ backgroundColor: "var(--hero-base)" }}
     >
       <Container className="relative z-10">
         <FadeIn delay={0.05}>
-          <span
-            className="text-[11px] font-bold uppercase tracking-[0.22em]"
-            style={{ color: "var(--hero-accent)" }}
+          <h2
+            className="max-w-3xl text-3xl font-bold leading-tight tracking-tight sm:text-4xl md:text-[42px]"
+            style={{ color: "var(--hero-heading)" }}
           >
-            Support
-          </span>
+            How Can Strong 8K IPTV Help You?
+          </h2>
+          <p
+            className="mt-4 max-w-3xl text-sm leading-[1.8] sm:text-[15px]"
+            style={{ color: "var(--hero-muted)" }}
+          >
+            Whether you&apos;re a new visitor or an existing subscriber, you can
+            contact Strong 8K for assistance with different aspects of your IPTV
+            experience.
+          </p>
         </FadeIn>
-        <div className="mt-8 grid gap-3 sm:grid-cols-2">
+
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {TOPICS.map((topic, i) => (
-            <ScrollReveal key={topic.title} direction="up" delay={0.05 * i} once className="h-full">
+            <ScrollReveal
+              key={topic.title}
+              direction="up"
+              delay={0.04 * i}
+              once
+              className="h-full"
+            >
               <div
-                className="flex h-full flex-col rounded-2xl border p-5 sm:p-6"
+                className="flex h-full flex-col rounded-2xl border p-6"
                 style={{
                   borderColor: "var(--feature-card-border)",
-                  backgroundColor: "transparent",
+                  backgroundColor: "var(--feature-card-bg)",
+                  boxShadow: "var(--feature-card-shadow)",
                 }}
               >
-                <h2
-                  className="text-lg font-bold leading-snug"
+                <h3
+                  className="text-base font-bold leading-snug sm:text-lg"
                   style={{ color: "var(--hero-heading)" }}
                 >
                   {topic.title}
-                </h2>
-                <div
-                  className="mt-2 text-sm leading-[1.7]"
-                  style={{ color: "var(--feature-body)" }}
+                </h3>
+                <p
+                  className="mt-3 text-xs leading-[1.7] sm:text-sm"
+                  style={{ color: "var(--hero-muted)" }}
                 >
-                  {topic.body}
-                </div>
+                  {topic.description}
+                </p>
               </div>
             </ScrollReveal>
           ))}
